@@ -9,8 +9,12 @@
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .ui-button:focus-visible {
@@ -23,7 +27,6 @@
   margin-top: 8px;
   background: var(--gradient-accent);
   color: var(--color-on-accent);
-  box-shadow: 0 6px 18px rgba(10, 99, 230, 0.35);
 }
 
 .ui-button--primary:hover:not(:disabled) {
