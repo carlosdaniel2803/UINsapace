@@ -72,12 +72,34 @@ export default function NewReservation() {
               required
               options={(rooms.data?.rooms ?? []).map((r) => ({
                 value: r.id,
-                label: `${r.name} (cap. ${r.capacity})`,
+                label: `${r.name}`,
               }))}
             />
-            <FormField label="Fecha" name="date" type="date" min={today} value={form.date} onChange={set} required />
-            <FormField label="Hora de inicio" name="start_time" type="time" value={form.start_time} onChange={set} required />
-            <FormField label="Hora de fin" name="end_time" type="time" value={form.end_time} onChange={set} required />
+            <FormField
+              label="Fecha"
+              name="date"
+              type="date"
+              min={today}
+              value={form.date}
+              onChange={set}
+              required
+            />
+            <FormField
+              label="Hora de inicio"
+              name="start_time"
+              type="time"
+              value={form.start_time}
+              onChange={set}
+              required
+            />
+            <FormField
+              label="Hora de fin"
+              name="end_time"
+              type="time"
+              value={form.end_time}
+              onChange={set}
+              required
+            />
             <FormField
               label="Motivo (opcional)"
               name="purpose"
