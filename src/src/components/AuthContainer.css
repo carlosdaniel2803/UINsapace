@@ -1,0 +1,31 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  animation: auth-container-fade-in 0.4s ease-in-out;
+}
+
+.auth-container__logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+
+@keyframes auth-container-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

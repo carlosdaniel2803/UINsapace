@@ -1,0 +1,127 @@
+.home {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Las tarjetas se reparten el ancho: 3 en fila, se apilan en pantallas chicas */
+.home__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+/* ---- Banner de bienvenida ---- */
+.home__hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  padding: 32px 40px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(135deg, rgba(14, 28, 56, 0.85) 0%, rgba(10, 20, 42, 0.85) 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.home__hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 60%;
+}
+
+.home__hero-title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.home__hero-sub {
+  font-size: 2.1rem;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.home__hero-desc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.home__hero-desc::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.home__hero-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+}
+
+/* ---- Tarjetas del inicio ---- */
+.home__card {
+  height: 100%;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home__card .ui-card__title--left {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.home__card .ui-card__subtitle {
+  font-size: 1.05rem;
+  min-height: 3em;
+}
+
+.home__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.home__actions .ui-button--primary {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .home__hero {
+    padding: 24px;
+  }
+
+  .home__hero-text {
+    max-width: 100%;
+  }
+
+  .home__hero-title,
+  .home__hero-sub {
+    font-size: 1.6rem;
+  }
+
+  .home__hero-art {
+    opacity: 0.35;
+  }
+
+  .home__card {
+    padding: 26px 22px;
+  }
+}

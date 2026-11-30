@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import Button from "../ui/Button";
-import logo from "../../assets/uin-logo-dark.png";
+import logo from "../../assets/uin-logo-white.png";
 import "./Header.css";
 
 export default function Header() {

@@ -1,0 +1,67 @@
+.ui-button {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ui-button:focus-visible {
+  outline: 3px solid rgba(30, 144, 255, 0.45);
+  outline-offset: 2px;
+}
+
+/* Principal: azul con degradado */
+.ui-button--primary {
+  margin-top: 8px;
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 6px 18px rgba(10, 99, 230, 0.35);
+}
+
+.ui-button--primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+/* Secundario: contorno azul */
+.ui-button--secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: rgba(30, 144, 255, 0.75);
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-2);
+}
+
+/* Neutro: contorno claro (Cerrar sesión) */
+.ui-button--outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: rgba(200, 215, 240, 0.45);
+}
+
+.ui-button--outline:hover:not(:disabled) {
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-2);
+}
+
+.ui-button--small {
+  width: auto;
+  margin-top: 0;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
+.ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

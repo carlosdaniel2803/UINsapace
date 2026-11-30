@@ -7,12 +7,11 @@ import {
   CalendarIcon,
   ReportIcon,
   GearIcon,
-  LeafArt,
+  HeroArt,
 } from "../components/ui/Icons";
 import "./Home.css";
 
 // Cada acción solo se muestra si el usuario tiene el permiso.
-// side: true -> la tarjeta va en la columna derecha (alta)
 const SECTIONS = [
   {
     title: "Reserva",
@@ -50,7 +49,6 @@ const SECTIONS = [
     title: "Administración",
     subtitle: "Configuración y gestión de accesos",
     icon: <GearIcon />,
-    side: true,
     actions: [
       {
         label: "Gestionar roles",
@@ -71,9 +69,6 @@ export default function Home() {
     ...section,
     actions: section.actions.filter((a) => can(a.permission)),
   })).filter((section) => section.actions.length > 0);
-
-  const main = visible.filter((s) => !s.side);
-  const side = visible.filter((s) => s.side);
 
   const renderCard = (section) => (
     <Card
@@ -100,27 +95,19 @@ export default function Home() {
   return (
     <AppLayout>
       <div className="home">
-        <div className="home__main">
-          <section className="home__hero">
-            <div className="home__hero-text">
-              <h1 className="home__hero-title">
-                ¡Bienvenido{firstName ? `, ${firstName}` : ""}!
-              </h1>
-              <p className="home__hero-sub">UNIVERSIDAD INSURGENTES</p>
-              <p className="home__hero-desc">
-                Gestiona tus reservas y reportes.
-              </p>
-            </div>
-            <LeafArt className="home__hero-art" />
-          </section>
+        <section className="home__hero">
+          <div className="home__hero-text">
+            <h1 className="home__hero-title">
+              ¡Bienvenido{firstName ? `, ${firstName}` : ""}!
+            </h1>
+            <p className="home__hero-sub">UNIVERSIDAD INSURGENTES</p>
+            <p className="home__hero-desc">Gestiona tus reservas y reportes.</p>
+          </div>
+          <HeroArt className="home__hero-art" />
+        </section>
 
-          {main.length > 0 && (
-            <div className="home__row">{main.map(renderCard)}</div>
-          )}
-        </div>
-
-        {side.length > 0 && (
-          <aside className="home__side">{side.map(renderCard)}</aside>
+        {visible.length > 0 && (
+          <div className="home__row">{visible.map(renderCard)}</div>
         )}
       </div>
     </AppLayout>

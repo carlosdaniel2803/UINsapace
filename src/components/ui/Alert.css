@@ -7,13 +7,13 @@
 }
 
 .ui-alert--error {
-  color: #9b1c1c;
-  background: #fdecec;
-  border-color: #f3b9b9;
+  color: #ffb4b4;
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
 }
 
 .ui-alert--success {
-  color: #0f5132;
-  background: #e6f4ea;
-  border-color: #b9ddc6;
+  color: #8ff0b4;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(74, 222, 128, 0.4);
 }

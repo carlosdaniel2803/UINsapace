@@ -39,36 +39,31 @@ export const GearIcon = (props) => (
   </Svg>
 );
 
-// Ilustración decorativa de hojas para el banner de bienvenida
-export function LeafArt({ className }) {
+// Decoración del banner de bienvenida: arco azul + marca "UIN" translúcida
+export function HeroArt({ className }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 190 130"
+      viewBox="0 0 640 190"
+      preserveAspectRatio="xMaxYMid slice"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="58" cy="92" r="38" fill="#cfe5d6" />
-      <path
-        d="M66 130c0-30 6-62 24-96"
-        stroke="#7fae8e"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <g fill="#9cc6aa">
-        <ellipse cx="52" cy="98" rx="9" ry="17" transform="rotate(-48 52 98)" />
-        <ellipse cx="82" cy="86" rx="9" ry="17" transform="rotate(46 82 86)" />
-        <ellipse cx="56" cy="70" rx="9" ry="16" transform="rotate(-48 56 70)" />
-        <ellipse cx="86" cy="56" rx="9" ry="16" transform="rotate(46 86 56)" />
-        <ellipse cx="68" cy="38" rx="8" ry="15" transform="rotate(-40 68 38)" />
-      </g>
-      <ellipse cx="92" cy="22" rx="7" ry="14" transform="rotate(30 92 22)" fill="#7fb08f" />
-      <path d="M118 130V58a58 58 0 0 1 58 58v14z" fill="#cfe5d6" />
-      <path d="M118 130V58a58 58 0 0 1 58 58z" fill="#7fb08f" opacity="0.55" />
-      <path d="M118 130a58 58 0 0 1 58-58v58z" fill="#2f7a50" />
-      <path d="M130 118c10-22 24-34 44-42" stroke="#e8f4ec" strokeWidth="2" strokeLinecap="round" />
-      <path d="M148 40a15 15 0 0 1 15 15h-15z" fill="#2f7a50" />
-      <path d="M148 40a15 15 0 0 0-15 15h15z" fill="#9cc6aa" />
+      <path d="M130 190C130 70 215 -10 330 -10H640V190z" fill="#0f2a5a" opacity="0.55" />
+      <path d="M200 190C200 95 262 25 345 25H640V190z" fill="#0c1f44" opacity="0.7" />
+      <text
+        x="620"
+        y="146"
+        textAnchor="end"
+        fontFamily="Inter, Segoe UI, Arial, sans-serif"
+        fontSize="132"
+        fontWeight="800"
+        letterSpacing="-4"
+        fill="#1e5bb8"
+        opacity="0.35"
+      >
+        UIN
+      </text>
     </svg>
   );
 }

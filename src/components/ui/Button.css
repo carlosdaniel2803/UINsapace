@@ -1,66 +1,67 @@
 .ui-button {
   width: 100%;
-  padding: 11px 18px;
+  padding: 14px 18px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ui-button:focus-visible {
-  outline: 3px solid rgba(15, 107, 58, 0.3);
+  outline: 3px solid rgba(30, 144, 255, 0.45);
   outline-offset: 2px;
 }
 
-/* Principal: verde sólido */
+/* Principal: azul con degradado */
 .ui-button--primary {
   margin-top: 8px;
-  background: var(--color-accent);
+  background: var(--gradient-accent);
   color: var(--color-on-accent);
+  box-shadow: 0 6px 18px rgba(10, 99, 230, 0.35);
 }
 
 .ui-button--primary:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+  filter: brightness(1.1);
 }
 
-/* Secundario: verde suave con borde */
+/* Secundario: contorno azul */
 .ui-button--secondary {
-  background: var(--color-accent-soft);
+  background: transparent;
   color: var(--color-accent);
-  border-color: rgba(15, 107, 58, 0.55);
+  border-color: rgba(30, 144, 255, 0.75);
 }
 
 .ui-button--secondary:hover:not(:disabled) {
-  background: var(--color-accent-soft-hover);
-  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-2);
 }
 
-/* Neutro: blanco con borde gris */
+/* Neutro: contorno claro (Cerrar sesión) */
 .ui-button--outline {
-  background: #fff;
+  background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border-input);
+  border-color: rgba(200, 215, 240, 0.45);
 }
 
 .ui-button--outline:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-2);
 }
 
 .ui-button--small {
   width: auto;
   margin-top: 0;
-  padding: 8px 18px;
-  font-size: 0.875rem;
+  padding: 9px 18px;
+  font-size: 0.9rem;
 }
 
 .ui-button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }

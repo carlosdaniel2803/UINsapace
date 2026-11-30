@@ -10,8 +10,8 @@ export default function Card({ title, subtitle, icon, className = "", children }
       {title && richHeader && (
         <div className="ui-card__head">
           <h2 className="ui-card__title ui-card__title--left">
-            {title}
             {icon && <span className="ui-card__icon">{icon}</span>}
+            {title}
           </h2>
           {subtitle && <p className="ui-card__subtitle">{subtitle}</p>}
         </div>

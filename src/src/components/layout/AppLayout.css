@@ -1,0 +1,19 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout__main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 24px 56px;
+}
+
+@media (max-width: 520px) {
+  .app-layout__main {
+    padding: 24px 16px 40px;
+  }
+}
