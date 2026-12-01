@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
-import { useApi } from "../hooks/useApi";
 import AppLayout from "../components/layout/AppLayout";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -11,9 +10,8 @@ import "./Pages.css";
 
 export default function NewReport() {
   const navigate = useNavigate();
-  const rooms = useApi("/rooms");
 
-  const [form, setForm] = useState({ room_id: "", description: "" });
+  const [form, setForm] = useState({ room_name: "", description: "" });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [saving, setSaving] = useState(false);
@@ -28,7 +26,7 @@ export default function NewReport() {
     try {
       await api("/reports", { method: "POST", body: form });
       setSuccess("Reporte enviado");
-      setForm({ room_id: "", description: "" });
+      setForm({ room_name: "", description: "" });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -41,21 +39,17 @@ export default function NewReport() {
       <div className="page__form">
         <Card title="Nuevo reporte">
           <form onSubmit={handleSubmit}>
-            <Alert>{error || rooms.error}</Alert>
+            <Alert>{error}</Alert>
             <Alert type="success">{success}</Alert>
 
             <FormField
-              as="select"
               label="Salón"
-              name="room_id"
-              placeholder="Seleccionar salón"
-              value={form.room_id}
+              name="room_name"
+              placeholder="Escribe el salón. Ej. Laboratorio de cómputo I"
+              maxLength={150}
+              value={form.room_name}
               onChange={set}
               required
-              options={(rooms.data?.rooms ?? []).map((r) => ({
-                value: r.id,
-                label: r.name,
-              }))}
             />
             <FormField
               as="textarea"

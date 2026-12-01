@@ -8,32 +8,39 @@ router.use(requireAuth);
 
 const STATUSES = ["pendiente", "en_proceso", "resuelto"];
 
-// POST /api/reports  { room_id, description }
+// POST /api/reports  { room_name, description }
+// El salón lo escribe el usuario; si coincide con uno registrado se enlaza.
 router.post(
   "/",
   requirePermission("reports.create"),
   async (req, res, next) => {
     try {
-      const { room_id } = req.body;
+      const roomName = asString(req.body.room_name).trim().replace(/\s+/g, " ");
       const description = asString(req.body.description).trim();
 
-      if (!/^\d+$/.test(String(room_id ?? "")))
-        return res.status(400).json({ error: "Selecciona un salón" });
+      if (roomName.length < 2)
+        return res.status(400).json({ error: "Escribe el salón del reporte" });
+      if (roomName.length > 150)
+        return res
+          .status(400)
+          .json({
+            error:
+              "El nombre del salón es demasiado largo (máx. 150 caracteres)",
+          });
       if (description.length < 5)
         return res
           .status(400)
           .json({ error: "Describe la anomalía (mínimo 5 caracteres)" });
 
       const result = await query(
-        `INSERT INTO reports (room_id, user_id, description)
-       SELECT id, $2, $3 FROM rooms WHERE id = $1 AND active
-       RETURNING id`,
-        [room_id, req.user.id, description],
+        `INSERT INTO reports (room_id, room_name, user_id, description)
+         VALUES (
+           (SELECT id FROM rooms WHERE lower(name) = lower($1) AND active LIMIT 1),
+           $1, $2, $3
+         )
+         RETURNING id`,
+        [roomName, req.user.id, description],
       );
-      if (result.rowCount === 0)
-        return res
-          .status(404)
-          .json({ error: "El salón no existe o no está disponible" });
 
       res.status(201).json({ id: result.rows[0].id });
     } catch (err) {
@@ -55,9 +62,9 @@ router.get(
       const { rows } = await query(
         `SELECT rp.id, rp.description, rp.status, rp.resolution_notes,
               rp.created_at, rp.resolved_at,
-              rm.name AS room_name, u.name AS user_name
+              COALESCE(rm.name, rp.room_name) AS room_name, u.name AS user_name
        FROM reports rp
-       JOIN rooms rm ON rm.id = rp.room_id
+       LEFT JOIN rooms rm ON rm.id = rp.room_id
        JOIN users u  ON u.id = rp.user_id
        WHERE ($1::report_status IS NULL OR rp.status = $1)
        ORDER BY (rp.status = 'resuelto'), rp.created_at DESC`,
