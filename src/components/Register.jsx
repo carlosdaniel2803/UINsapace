@@ -38,13 +38,7 @@ export default function Register({ onSwitchToLogin, onRegistered }) {
     <Card title="Registro UIN Space">
       <form onSubmit={handleSubmit}>
         <Alert>{error}</Alert>
-        <FormField
-          label="Número de Control / ID:"
-          name="control_number"
-          value={formData.control_number}
-          onChange={handleChange}
-          required
-        />
+
         <FormField
           label="Nombre Completo:"
           name="name"
