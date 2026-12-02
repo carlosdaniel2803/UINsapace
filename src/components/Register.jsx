@@ -46,6 +46,14 @@ export default function Register({ onSwitchToLogin, onRegistered }) {
           onChange={handleChange}
           required
         />
+        {/* Número de control (podría cambiarse por puesto de usuario) */}
+        <FormField
+          label="Cargo:"
+          name="control_number"
+          value={formData.control_number}
+          onChange={handleChange}
+          required
+        />
         <FormField
           label="Correo Electrónico:"
           type="email"
